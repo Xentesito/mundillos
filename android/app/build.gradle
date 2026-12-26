@@ -1,0 +1,51 @@
+plugins { id 'com.android.application' }
+
+// Con la clave de firma se hace la app definitiva. Sin ella, una de prueba que se instala aparte.
+def clave = System.getenv('CLAVE_ARCHIVO')
+def firmada = clave != null && !clave.isEmpty()
+
+android {
+    namespace 'app.mundillos.juego'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'app.mundillos.juego'
+        minSdk 29
+        targetSdk 36
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName '1.0.' + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+        manifestPlaceholders = [nombre: 'Mundillos']
+    }
+
+    signingConfigs {
+        if (firmada) {
+            definitiva {
+                storeFile file(clave)
+                storePassword System.getenv('CLAVE_CONTRASENA')
+                keyAlias 'mundillos'
+                keyPassword System.getenv('CLAVE_CONTRASENA')
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix '.prueba'
+            manifestPlaceholders = [nombre: 'Mundillos prueba']
+        }
+        release {
+            minifyEnabled false
+            if (firmada) signingConfig signingConfigs.definitiva
+        }
+    }
+
+    // El juego es la misma carpeta que la página web
+    sourceSets { main { assets.srcDirs = ['../../web'] } }
+
+    lint { checkReleaseBuilds false }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

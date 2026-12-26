@@ -1,0 +1,37 @@
+{
+ "name": "Mundillos",
+ "short_name": "Mundillos",
+ "description": "Cuida mundos de plastilina, mira cómo viven sus animales y hazles fotos. 27 mundos y más de 700 especies, sin anuncios.",
+ "lang": "es",
+ "start_url": "./",
+ "scope": "./",
+ "id": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "background_color": "#ff9584",
+ "theme_color": "#ff9584",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "iconos/icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "iconos/icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "iconos/icono-recorte-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
